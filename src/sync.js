@@ -6,7 +6,7 @@ let sess=lsGet('ins-sess'),outbox=lsGet('ins-outbox')||[],lastPull=lsGet('ins-la
 const api=p=>CFG.url.replace(/\/+$/,'')+p;
 async function req(path,opt={},auth=true){
   const h={apikey:CFG.key,'Content-Type':'application/json'};
-  if(auth){await ensureTok();h.Authorization='Bearer '+sess.access_token}else h.Authorization='Bearer '+CFG.key;
+  if(auth){await ensureTok();h.Authorization='Bearer '+sess.access_token}else if(!/^sb_/.test(CFG.key))h.Authorization='Bearer '+CFG.key;/* nouvelles clés « sb_publishable_… » : seulement dans apikey */
   Object.assign(h,opt.headers||{});
   const r=await fetch(api(path),{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
   const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
