@@ -23,6 +23,7 @@ Sorties : `dist/web/` (à publier) et `dist/claude-artifact.html` (ancienne vers
 - **i18n** : objet `K` = `clé: [fr, it, en, nl]` (ordre fixe `LANGS`). `t(clé, {vars})`. Attributs `data-t` (texte), `data-tp` (placeholder), `data-ta` (aria-label). Toute nouvelle chaîne doit avoir les 4 langues.
 - **Thème** : variables CSS ; `S.theme` auto/light/dark → `data-mode` sur `<html>`. Palette : forêt `#2E5A43`, tilleul `#A8D14A`, crème `#F6F1E6`, blanc `#FFFDF8`, encre `#1D2B22`.
 - **Responsive** : téléphone = barre d'onglets en bas + bouton « + » ; ≥ 900 px = barre latérale, grilles 2 colonnes.
+- **Guide** : bouton « ? » (`#hlp`) dans l'en-tête → fenêtre `#guide` (sections `g1`…`g8`, clés `gN_t`/`gN_b` dans `K`, HTML simple ; `g7` compte/sync affichée seulement si Supabase configuré). Toute évolution de l'app doit être reflétée dans la guide, dans les 4 langues.
 - **Routage** par hash : `#accueil`, `#dose`, `#journal`, `#analyse`, `#reglages`.
 - **État** : `S` (réglages, `mergeS()` valide tout ce qui est chargé ; `S.ts` = horodatage pour la sync), `E` (journal : entrées `{id,t,ty:'b'|'l'|'g',m,gly(mg/dL),glu,calc,inj,rat,cf,tgt,ev,note}`).
   Clés localStorage : `ins-fr-reglages`, `ins-fr-journal`, `ins-sess`, `ins-outbox`, `ins-lastpull`, `ins-lastok`, `ins-pending-name` (ne pas renommer : données existantes).
