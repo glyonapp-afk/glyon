@@ -34,7 +34,7 @@ I nomi dei menu di Supabase possono cambiare leggermente nel tempo.
    regione in Europa (es. Central EU – Frankfurt).
 3. "SQL Editor" > "New query" > incolla tutto supabase.sql > "Run".
 4. "Authentication" > "URL Configuration":
-   - Site URL: l'indirizzo dell'app, es. https://glyon.github.io/glyon/
+   - Site URL: l'indirizzo dell'app, es. https://glyonapp-afk.github.io/glyon/
    - Redirect URLs: aggiungi lo stesso indirizzo.
    (Serve perché i link nelle e-mail riportino all'app.)
 5. "Authentication" > provider "Email": lascia ATTIVO "Confirm email".

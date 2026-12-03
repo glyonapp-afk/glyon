@@ -52,7 +52,7 @@ Sorties : `dist/web/` (à publier) et `dist/claude-artifact.html` (ancienne vers
 
 ## État de la mise en ligne (à reprendre avec le propriétaire, pas à pas)
 1. [x] E-mail dédiée créée par le propriétaire (pas Gmail : impossible). Envoi des e-mails de l'app prévu via SMTP Brevo (ou équivalent).
-2. [x] Compte GitHub `glyon` + dépôt `glyon` (public) créés. [ ] Premier push + Pages via GitHub Actions → https://glyon.github.io/glyon/
+2. [x] Compte GitHub `glyonapp-afk` + dépôt `glyon` (public) créés. [ ] Premier push + Pages via GitHub Actions → https://glyonapp-afk.github.io/glyon/
 3. [ ] Supabase : projet (région UE), `supabase.sql`, URL Configuration, Confirm email ON, SMTP Gmail (mot de passe d'application, 2FA requis)
 4. [ ] `public/config.js` rempli, push, test réel inscription + e-mails + sync
 5. [ ] Idées en attente : page Confidentialité (RGPD, données de santé) affichée à l'inscription ; modèles d'e-mails traduits ; vérifier la disponibilité du nom « Glyon » (marque).
