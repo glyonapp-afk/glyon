@@ -54,7 +54,7 @@ Sorties : `dist/web/` (à publier) et `dist/claude-artifact.html` (ancienne vers
 1. [x] E-mail dédiée créée par le propriétaire (pas Gmail : impossible). Envoi des e-mails de l'app prévu via SMTP Brevo (ou équivalent).
 2. [x] Compte GitHub `glyonapp-afk` + dépôt `glyon` (public) créés. [ ] Premier push + Pages via GitHub Actions → https://glyonapp-afk.github.io/glyon/
 3. [ ] Supabase : projet (région UE), `supabase.sql`, URL Configuration, Confirm email ON, SMTP Gmail (mot de passe d'application, 2FA requis)
-4. [x] `public/config.js` rempli (projet meozwsblewhparhqsqnk, région Europe ; tables + RLS + grants OK, Confirm email ON). [ ] SMTP Brevo ; [ ], push, test réel inscription + e-mails + sync
+4. [x] `public/config.js` rempli (projet meozwsblewhparhqsqnk, région Europe ; tables + RLS + grants OK, Confirm email ON). [x] SMTP Gmail (mot de passe d'application) ; [x] push ; [x] test réel inscription + e-mail de confirmation OK (03/12/2026). Si beaucoup d'utilisateurs : passer à Brevo
 5. [ ] Idées en attente : page Confidentialité (RGPD, données de santé) affichée à l'inscription ; modèles d'e-mails traduits ; vérifier la disponibilité du nom « Glyon » (marque).
 
 ## Règles
