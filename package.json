@@ -1,0 +1,15 @@
+{
+  "name": "glyon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Glyon – carnet d'insuline (PWA, FR/IT/EN/NL, Supabase sync)",
+  "scripts": {
+    "build": "python build.py",
+    "serve": "python -m http.server 8769 --directory dist/web",
+    "test:auth": "node tests/auth-sync.test.js",
+    "test:layout": "node tests/layout.test.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

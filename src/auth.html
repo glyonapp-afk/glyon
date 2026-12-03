@@ -1,0 +1,38 @@
+<div id="auth" hidden>
+ <div class="au-in">
+  <div class="au-lang" id="aulang"></div>
+  <div class="au-logo"><svg class="bm" viewBox="0 0 292 382" aria-hidden="true"><use href="#gymark" width="292" height="382"/></svg><svg class="bw" viewBox="0 0 544 181" aria-label="Glyon"><use href="#gyword"/></svg></div>
+  <p class="au-sub" data-t="au_sub"></p>
+  <div class="card">
+   <div class="seg2" id="autabs"><button type="button" data-m="login" aria-pressed="true" data-t="login"></button><button type="button" data-m="signup" aria-pressed="false" data-t="signup"></button></div>
+   <p id="aumsg" role="status" hidden></p>
+   <form id="f-login" autocomplete="on">
+    <div class="f"><label for="li-e" data-t="email"></label><input id="li-e" type="email" autocomplete="username" inputmode="email" required></div>
+    <div class="f"><label for="li-p" data-t="pwd"></label><input id="li-p" type="password" autocomplete="current-password" required></div>
+    <button class="pri" type="submit" data-t="login"></button>
+    <button class="linkb" type="button" id="go-forgot" data-t="au_forgot"></button>
+   </form>
+   <form id="f-signup" hidden autocomplete="on">
+    <div class="f"><label for="su-n" data-t="my_name"></label><input id="su-n" maxlength="30" autocomplete="given-name"></div>
+    <div class="f"><label for="su-e" data-t="email"></label><input id="su-e" type="email" autocomplete="username" inputmode="email" required></div>
+    <div class="f"><label for="su-p" data-t="pwd"></label><input id="su-p" type="password" autocomplete="new-password" minlength="8" required></div>
+    <div class="f"><label for="su-p2" data-t="au_pwd2"></label><input id="su-p2" type="password" autocomplete="new-password" minlength="8" required></div>
+    <button class="pri" type="submit" data-t="signup"></button>
+   </form>
+   <form id="f-forgot" hidden>
+    <p class="mut" style="margin:0 0 12px;font-size:14px" data-t="au_forgot_h"></p>
+    <div class="f"><label for="fo-e" data-t="email"></label><input id="fo-e" type="email" autocomplete="username" inputmode="email" required></div>
+    <button class="pri" type="submit" data-t="au_send"></button>
+    <button class="linkb" type="button" class="au-back" data-back="1" data-t="au_back"></button>
+   </form>
+   <form id="f-reset" hidden>
+    <p class="mut" style="margin:0 0 12px;font-size:14px" data-t="au_newpwd_h"></p>
+    <div class="f"><label for="re-p" data-t="au_newpwd"></label><input id="re-p" type="password" autocomplete="new-password" minlength="8" required></div>
+    <div class="f"><label for="re-p2" data-t="au_pwd2"></label><input id="re-p2" type="password" autocomplete="new-password" minlength="8" required></div>
+    <button class="pri" type="submit" data-t="save"></button>
+    <button class="linkb" type="button" id="re-cancel" data-t="cancel" hidden></button>
+   </form>
+  </div>
+  <p class="note" style="text-align:center" data-t="disclaimer"></p>
+ </div>
+</div>

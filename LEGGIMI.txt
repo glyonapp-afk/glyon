@@ -1,0 +1,89 @@
+GLYON – carnet d’insuline (versione indipendente)
+Funziona offline, senza Claude. Lingue: FR / IT / EN / NL. Tema chiaro/scuro.
+Account utenti con registrazione e password dimenticata, dati sincronizzati
+tra telefono e PC su un server tutto tuo (Supabase). Senza server: app locale.
+
+FILE
+index.html, config.js, sw.js, manifest.webmanifest, icone (.png, compresa favicon-32.png) → da caricare insieme
+supabase.sql → serve solo per creare il server di sincronizzazione (non va caricato)
+
+────────────────────────────────────────
+A) PUBBLICARE L’APP (una volta) – GitHub Pages, gratis
+────────────────────────────────────────
+1. Crea un account su https://github.com
+2. "+" > "New repository" > nome: glyon > Public > Create repository.
+3. "uploading an existing file": trascina index.html, config.js, sw.js,
+   manifest.webmanifest e le 4 icone .png > "Commit changes".
+4. Settings > Pages > Branch: "main" e "/ (root)" > Save.
+5. Dopo 1-2 minuti: https://IL-TUO-NOME-UTENTE.github.io/glyon/
+
+Sul telefono: apri l’indirizzo > Condividi (iPhone) o menu ⋮ (Android)
+> "Aggiungi alla schermata Home". Sul PC: aggiungilo ai preferiti
+(con Chrome/Edge puoi anche "Installa app").
+
+────────────────────────────────────────
+B) ACCOUNT UTENTI (registrazione, accesso, password dimenticata)
+────────────────────────────────────────
+Con il server configurato, chi apre Glyon vede la pagina di accesso:
+"Accedi", "Crea account" e "Password dimenticata?". I dati di ogni utente
+sono salvati nel suo account e si ritrovano su telefono e PC.
+I nomi dei menu di Supabase possono cambiare leggermente nel tempo.
+
+1. https://supabase.com > crea un account (puoi usare "Continue with GitHub").
+2. "New project": nome glyon, password del database (conservala),
+   regione in Europa (es. Central EU – Frankfurt).
+3. "SQL Editor" > "New query" > incolla tutto supabase.sql > "Run".
+4. "Authentication" > "URL Configuration":
+   - Site URL: l'indirizzo dell'app, es. https://glyon.github.io/glyon/
+   - Redirect URLs: aggiungi lo stesso indirizzo.
+   (Serve perché i link nelle e-mail riportino all'app.)
+5. "Authentication" > provider "Email": lascia ATTIVO "Confirm email".
+6. E-MAIL IN USCITA con la tua Gmail (consigliato: il servizio e-mail
+   predefinito di Supabase è solo per prove e ha limiti molto bassi):
+   a) Nell'account Google: Sicurezza > attiva la "Verifica in due passaggi".
+   b) Sicurezza > "Password per le app" > crea una password per "Glyon"
+      (16 caratteri): copiala.
+   c) Supabase > "Authentication" > "SMTP Settings" (o Emails > SMTP)
+      > attiva "Custom SMTP":
+        Sender email:  la tua Gmail (es. glyon.app@gmail.com)
+        Sender name:   Glyon
+        Host:          smtp.gmail.com
+        Port:          465
+        Username:      la tua Gmail
+        Password:      la password per le app del punto b
+7. (Facoltativo) "Authentication" > "Email Templates": puoi tradurre
+   i testi delle e-mail di conferma e di reset password.
+8. "Project Settings" > "API" (o "API Keys"): copia
+   - Project URL (es. https://abcdefghijkl.supabase.co)
+   - la chiave "anon" / "publishable"
+   NON usare mai la chiave "service_role" / "secret".
+9. Su GitHub apri config.js > matita (Edit) > incolla i due valori > Commit.
+
+Da quel momento:
+- Registrazione: "Crea account" > arriva un'e-mail > clic sul link > si
+  entra nell'app.
+- Password dimenticata: si inserisce l'e-mail > arriva un link > si sceglie
+  la nuova password.
+- Su un altro dispositivo basta "Accedi" con la stessa e-mail e password.
+- "Esci" (Impostazioni > Il mio account) cancella i dati da quel
+  dispositivo; restano al sicuro nell'account.
+
+L'app salva prima sul dispositivo (funziona anche senza rete) e sincronizza
+appena c'è internet. Ogni account vede SOLO i propri dati (regole incluse in
+supabase.sql). Sono dati sanitari: se Glyon lo usano altre persone, tu sei
+responsabile della loro custodia (GDPR): informa gli utenti e conserva solo
+il necessario.
+
+────────────────────────────────────────
+DATI E BACKUP
+────────────────────────────────────────
+Senza sincronizzazione i dati restano solo sul dispositivo.
+Impostazioni > Backup > "Salva backup" crea un file di copia;
+"Ripristina" lo ricarica, anche su un altro dispositivo.
+
+AGGIORNAMENTI
+Carica i nuovi file sullo stesso indirizzo (tranne config.js, che contiene
+i tuoi valori): l’app si aggiorna da sola alla prima apertura con internet.
+
+Strumento di aiuto al calcolo, non un dispositivo medico certificato.
+Verificare sempre la dose e seguire le indicazioni del proprio diabetologo.
