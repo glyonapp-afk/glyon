@@ -39,7 +39,8 @@ sycard='''<div class="card" id="sycard"><h2 data-t="sy_t"></h2>
   <p class="mut" style="margin:0 0 10px;font-size:14px" data-t="sy_h"></p>
   <div class="row2"><button class="pri" type="button" id="synow_b" data-t="sync_now"></button><button class="ghost" type="button" id="sypwd_b" data-t="chg_pwd"></button></div>
   <button class="ghost" type="button" id="syout_b" style="width:100%;margin-top:10px" data-t="logout"></button>
-  <small class="mut" data-t="logout_h"></small></div>
+  <small class="mut" data-t="logout_h"></small>
+  <div class="row2" style="margin-top:12px"><button class="ghost" type="button" id="sypv_b" data-t="pv_t"></button><button class="ghost" type="button" id="sydel_b" style="color:var(--red)" data-t="del_b"></button></div></div>
  </div>'''
 syjs=open('src/sync.js',encoding='utf-8').read()
 authhtml=open('src/auth.html',encoding='utf-8').read()

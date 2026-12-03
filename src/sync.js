@@ -96,8 +96,9 @@ $('f-login').addEventListener('submit',async e=>{e.preventDefault();const em=$('
 $('f-signup').addEventListener('submit',async e=>{e.preventDefault();const nm=$('su-n').value.trim().slice(0,30),em=$('su-e').value.trim(),pw=$('su-p').value;
   if(!okMail(em)||pw.length<8){auMsg(t('sy_need'),true);return}
   if(pw!==$('su-p2').value){auMsg(t('au_mismatch'),true);return}
-  try{const j=await req('/auth/v1/signup?redirect_to='+encodeURIComponent(APPURL),{method:'POST',body:{email:em,password:pw,data:{name:nm}}},false);
-    $('su-p').value='';$('su-p2').value='';
+  if(!$('su-ok').checked){auMsg(t('pv_need'),true);return}
+  try{const j=await req('/auth/v1/signup?redirect_to='+encodeURIComponent(APPURL),{method:'POST',body:{email:em,password:pw,data:{name:nm,consent:new Date().toISOString(),consent_v:PV_DATE}}},false);
+    $('su-p').value='';$('su-p2').value='';$('su-ok').checked=false;
     if(nm)lsSet('ins-pending-name',nm);
     if(j&&j.access_token){if(nm){S.name=nm;saveSettings()}startSession(j,null,true)}
     else if(j&&j.identities&&j.identities.length===0){auMsg(t('au_exists'),true)}
@@ -120,6 +121,11 @@ $('syout_b').addEventListener('click',async()=>{
   if(outbox.length&&!confirm(t('logout_pend',{n:outbox.length})))return;
   if(sess)req('/auth/v1/logout',{method:'POST'}).catch(()=>{});localLogout()});
 $('synow_b').addEventListener('click',()=>syncNow());
+$('su-pv').addEventListener('click',privacyOpen);$('sypv_b').addEventListener('click',privacyOpen);
+$('sydel_b').addEventListener('click',async()=>{if(!sess)return;if(!navigator.onLine){toast(t('del_off'));return}
+  if(!confirm(t('del_q')))return;
+  try{await req('/rest/v1/rpc/delete_my_account',{method:'POST',body:{}});localLogout();auMsg(t('del_done'))}
+  catch(err){toast(t('sy_err',{m:String(err.message||err)}))}});
 $('sypwd_b').addEventListener('click',()=>{$('re-cancel').hidden=false;auShow('reset')});
 
 /* ----- retour depuis un e-mail (confirmation ou mot de passe oublié) ----- */

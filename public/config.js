@@ -6,5 +6,6 @@
 // ============================================================
 window.SYNC_CONFIG = {
   url: "https://meozwsblewhparhqsqnk.supabase.co",   // es. "https://abcdefghijkl.supabase.co"
+  contact: "",   // e-mail di contatto mostrata nell'informativa privacy
   key: "sb_publishable_R2Wudpp9E5hLoaAZUSKVGA_YVN_ANz0"    // chiave "anon" / "publishable" (NON la chiave service_role / secret)
 };
