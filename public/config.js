@@ -5,6 +5,6 @@
 //  Lascia vuoto per usare l'app senza sincronizzazione.
 // ============================================================
 window.SYNC_CONFIG = {
-  url: "",   // es. "https://abcdefghijkl.supabase.co"
-  key: ""    // chiave "anon" / "publishable" (NON la chiave service_role / secret)
+  url: "https://meozwsblewhparhqsqnk.supabase.co",   // es. "https://abcdefghijkl.supabase.co"
+  key: "sb_publishable_R2Wudpp9E5hLoaAZUSKVGA_YVN_ANz0"    // chiave "anon" / "publishable" (NON la chiave service_role / secret)
 };
