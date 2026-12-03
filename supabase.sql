@@ -38,3 +38,8 @@ create policy "own entries" on public.entries for all
 drop policy if exists "own settings" on public.settings;
 create policy "own settings" on public.settings for all
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- Accesso tramite l'API per gli utenti collegati (necessario se il progetto
+-- è stato creato senza "Grant API access to new tables automatically")
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.entries, public.settings to authenticated;
